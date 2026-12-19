@@ -1,0 +1,127 @@
+/* The TV view of the music box: dark walnut, brass and ivory, the sung line large in the middle. */
+:root {
+  --night: #0f0a07;
+  --ivory: #f3ead7;
+  --ivory-dim: rgba(243, 234, 215, 0.62);
+  --ivory-faint: rgba(243, 234, 215, 0.34);
+  --brass: #d9b46a;
+  --tint: rgb(120 90 60);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ivory);
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+.backdrop {
+  position: fixed;
+  inset: -8%;
+  background: var(--tint) center / cover no-repeat;
+  filter: blur(70px) saturate(1.35) brightness(0.8);
+  transform: scale(1.1);
+  transition: background-image 1.2s ease, background-color 1.2s ease, opacity 1.2s ease;
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 90% at 30% 50%, rgba(15, 10, 7, 0) 0%, rgba(15, 10, 7, 0.55) 70%),
+    linear-gradient(90deg, rgba(15, 10, 7, 0.2) 0%, rgba(15, 10, 7, 0.62) 55%, rgba(15, 10, 7, 0.82) 100%);
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  padding: 7vh 6vw;
+}
+
+.idle, .song { position: absolute; inset: 7vh 6vw; transition: opacity 0.8s ease; }
+.stage[data-state="idle"] .song, .stage[data-state="song"] .idle { opacity: 0; pointer-events: none; }
+
+.idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; }
+.idle .bell { width: 9vw; fill: var(--brass); filter: drop-shadow(0 0 3vw rgba(217, 180, 106, 0.45)); }
+.idle h1 { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 6vw; letter-spacing: -0.02em; }
+.idle p { font-size: 1.6vw; color: var(--ivory-dim); }
+
+.song { display: grid; grid-template-columns: 36vw 1fr; gap: 5vw; align-items: center; }
+
+.cover { display: flex; flex-direction: column; gap: 3.2vh; }
+.cover img {
+  width: 36vw;
+  height: 36vw;
+  max-height: 62vh;
+  max-width: 62vh;
+  object-fit: cover;
+  border-radius: 1.6vw;
+  box-shadow: 0 4vh 9vh -3vh rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, var(--tint), var(--night));
+  transition: opacity 0.6s ease;
+}
+.cover h1 {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+  font-size: 3.4vw;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover p { margin-top: 0.8vh; font-size: 1.7vw; font-weight: 600; color: var(--ivory-dim); }
+
+.lyrics {
+  position: relative;
+  height: 86vh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+.lyrics ol {
+  list-style: none;
+  padding: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lyrics li {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+  font-size: 3.1vw;
+  line-height: 1.22;
+  padding: 1.1vh 0;
+  color: var(--ivory-faint);
+  transform-origin: left center;
+  transform: scale(0.86);
+  transition: color 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+.lyrics li.past { color: var(--ivory-faint); opacity: 0.55; }
+.lyrics li.current {
+  color: var(--ivory);
+  transform: scale(1);
+  text-shadow: 0 0 2.4vw rgba(243, 234, 215, 0.28);
+}
+.lyrics.plain li { color: var(--ivory-dim); transform: scale(0.86); }
+.lyrics-note { position: absolute; bottom: 2vh; left: 0; font-size: 1.1vw; color: var(--ivory-faint); }
+.lyrics.empty ol { display: none; }
+.lyrics.empty .lyrics-note {
+  position: static;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-family: "Bodoni Moda", serif;
+  font-size: 3vw;
+  color: var(--ivory-dim);
+}
+
+.progress { position: fixed; left: 0; right: 0; bottom: 0; height: 0.6vh; background: rgba(243, 234, 215, 0.08); }
+.progress div { height: 100%; width: 0; background: linear-gradient(90deg, #b48a45, var(--brass)); box-shadow: 0 0 1.2vh rgba(217, 180, 106, 0.6); }

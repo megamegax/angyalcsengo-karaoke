@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angyalcsengő karaoke</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="karaoke.css">
+  <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="veil"></div>
+
+  <main class="stage" id="stage" data-state="idle">
+    <section class="idle">
+      <svg class="bell" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 10c-8 2-12 9-12 17l-1 8c0 3-2 5-4 6h34c-2-1-4-3-4-6l-1-8c0-8-4-15-12-17z" />
+        <circle cx="32" cy="48" r="3.5" />
+      </svg>
+      <h1>Angyalcsengő</h1>
+      <p>Várom a zenét…</p>
+    </section>
+
+    <section class="song">
+      <figure class="cover">
+        <img id="cover" alt="">
+        <figcaption>
+          <h1 id="title"></h1>
+          <p id="artist"></p>
+        </figcaption>
+      </figure>
+      <div class="lyrics" id="lyrics">
+        <ol id="lines"></ol>
+        <p class="lyrics-note" id="note"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="progress"><div id="progress"></div></div>
+  <script src="karaoke.js"></script>
+</body>
+</html>
